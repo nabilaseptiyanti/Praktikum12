@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Posts</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans antialiased flex flex-col min-h-screen">
+
+    <nav class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center space-x-2 text-blue-600 font-bold text-xl cursor-pointer" onclick="switchTab('home')">
+                <i class="fa-solid fa-table-cells-large"></i>
+                <span class="text-gray-900">Blog Posts</span>
+            </div>
+            
+            <div class="flex space-x-6 font-medium text-sm">
+                <button id="nav-home" onclick="switchTab('home')" class="text-blue-600 font-semibold cursor-pointer transition">Home</button>
+                <button id="nav-about" onclick="switchTab('about')" class="text-gray-500 hover:text-gray-900 cursor-pointer transition">About</button>
+                <button id="nav-contact" onclick="switchTab('contact')" class="text-gray-500 hover:text-gray-900 cursor-pointer transition">Contact</button>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2 text-gray-600 text-sm font-medium">
+                    <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-500">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span>Admin</span>
+                </div>
+                <button onclick="handleLogout()" class="bg-red-500 hover:bg-red-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition active:scale-95">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="tab-content-home" class="tab-content block">
+        <header class="text-center py-12 max-w-2xl mx-auto px-4">
+            <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight mb-3">Our Blog</h1>
+            <p class="text-gray-500 text-base leading-relaxed">
+                Explore our collection of articles about React, web development, and more.
+            </p>
+        </header>
+
+        <main class="max-w-6xl mx-auto px-6 pb-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100 flex flex-col justify-between min-h-[220px]">
+                    <div>
+                        <div class="flex justify-between items-center mb-4 text-xs font-semibold">
+                            <span class="bg-blue-50 text-blue-600 px-2.5 py-1 rounded flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-lines text-[10px]"></i> Article
+                            </span>
+                            <span class="text-gray-500 flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-days text-[11px]"></i> Today
+                            </span>
+                        </div>
+                        <h2 class="text-xl font-bold text-gray-900 mb-2">Pengenalan React JS</h2>
+                        <p class="text-gray-400 text-sm leading-relaxed line-clamp-2">
+                            React adalah library JavaScript untuk membangun user interface. React dikembangkan oleh Facebook dan telah menjadi salah satu library frontend paling populer di dunia saat ini.
+                        </p>
+                    </div>
+                    <div class="flex justify-between items-center mt-6 pt-4 border-t border-gray-50">
+                        <div class="flex items-center space-x-2 text-xs text-gray-500 font-medium">
+                            <div class="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-gray-400 text-[10px]">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <span>Admin</span>
+                        </div>
+                        <button onclick="openModal('Pengenalan React JS', 'React adalah library JavaScript untuk membangun user interface. React dikembangkan oleh Facebook dan telah menjadi salah satu library frontend paling populer di dunia saat ini. Dengan menggunakan komponen, React mempermudah developer untuk membuat UI yang dinamis dan modular.')" class="text-blue-600 hover:text-blue-700 text-sm font-semibold flex items-center gap-1 cursor-pointer transition">
+                            Read more <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100 flex flex-col justify-between min-h-[220px]">
+                    <div>
+                        <div class="flex justify-between items-center mb-4 text-xs font-semibold">
+                            <span class="bg-blue-50 text-blue-600 px-2.5 py-1 rounded flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-lines text-[10px]"></i> Article
+                            </span>
+                            <span class="text-gray-500 flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-days text-[11px]"></i> Today
+                            </span>
+                        </div>
+                        <h2 class="text-xl font-bold text-gray-900 mb-2">Memahami State dan Props di React</h2>
+                        <p class="text-gray-400 text-sm leading-relaxed line-clamp-2">
+                            State dan Props adalah dua konsep fundamental dalam React yang perlu dipahami dengan baik. Props (Properties) adalah data yang dikirim dari parent component ke child component...
+                        </p>
+                    </div>
+                    <div class="flex justify-between items-center mt-6 pt-4 border-t border-gray-50">
+                        <div class="flex items-center space-x-2 text-xs text-gray-500 font-medium">
+                            <div class="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-gray-400 text-[10px]">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <span>Admin</span>
+                        </div>
+                        <button onclick="openModal('Memahami State dan Props di React', 'State dan Props adalah dua konsep fundamental dalam React yang perlu dipahami dengan baik. Props (Properties) adalah data yang dikirim dari parent component ke child component bersifat read-only. Sedangkan State adalah data internal komponen yang bisa berubah seiring interaksi pengguna.')" class="text-blue-600 hover:text-blue-700 text-sm font-semibold flex items-center gap-1 cursor-pointer transition">
+                            Read more <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100 flex flex-col justify-between min-h-[220px]">
+                    <div>
+                        <div class="flex justify-between items-center mb-4 text-xs font-semibold">
+                            <span class="bg-blue-50 text-blue-600 px-2.5 py-1 rounded flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-lines text-[10px]"></i> Article
+                            </span>
+                            <span class="text-gray-500 flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-days text-[11px]"></i> Today
+                            </span>
+                        </div>
+                        <h2 class="text-xl font-bold text-gray-900 mb-2">React Hooks: useState dan useEffect</h2>
+                        <p class="text-gray-400 text-sm leading-relaxed line-clamp-2">
+                            Hooks adalah fitur baru di React 16.8 yang memungkinkan kita menggunakan state dan fitur React lainnya tanpa menulis class component. useState adalah hook yang paling sering digunakan...
+                        </p>
+                    </div>
+                    <div class="flex justify-between items-center mt-6 pt-4 border-t border-gray-50">
+                        <div class="flex items-center space-x-2 text-xs text-gray-500 font-medium">
+                            <div class="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-gray-400 text-[10px]">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <span>Admin</span>
+                        </div>
+                        <button onclick="openModal('React Hooks: useState dan useEffect', 'Hooks adalah fitur baru di React 16.8 yang memungkinkan kita menggunakan state dan fitur React lainnya tanpa menulis class component. useState berfungsi mengelola local state, sementara useEffect digunakan untuk menangani side effects seperti mengambil data dari API.')" class="text-blue-600 hover:text-blue-700 text-sm font-semibold flex items-center gap-1 cursor-pointer transition">
+                            Read more <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100 flex flex-col justify-between min-h-[220px]">
+                    <div>
+                        <div class="flex justify-between items-center mb-4 text-xs font-semibold">
+                            <span class="bg-blue-50 text-blue-600 px-2.5 py-1 rounded flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-lines text-[10px]"></i> Article
+                            </span>
+                            <span class="text-gray-500 flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-days text-[11px]"></i> Today
+                            </span>
+                        </div>
+                        <h2 class="text-xl font-bold text-gray-900 mb-2">Routing di React dengan React Router</h2>
+                        <p class="text-gray-400 text-sm leading-relaxed line-clamp-2">
+                            React Router adalah library standar untuk routing di aplikasi React. Dengan React Router, kita bisa membuat Single Page Application (SPA) dengan multi-page...
+                        </p>
+                    </div>
+                    <div class="flex justify-between items-center mt-6 pt-4 border-t border-gray-50">
+                        <div class="flex items-center space-x-2 text-xs text-gray-500 font-medium">
+                            <div class="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-gray-400 text-[10px]">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <span>Admin</span>
+                        </div>
+                        <button onclick="openModal('Routing di React dengan React Router', 'React Router adalah library standar untuk routing di aplikasi React. Dengan React Router, kita bisa membuat Single Page Application (SPA) dengan multi-page navigasi tanpa perlu memuat ulang seluruh halaman web dari server.')" class="text-blue-600 hover:text-blue-700 text-sm font-semibold flex items-center gap-1 cursor-pointer transition">
+                            Read more <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="tab-content-about" class="tab-content hidden max-w-3xl mx-auto px-6 py-16 text-center">
+        <h2 class="text-4xl font-extrabold text-gray-900 mb-4">About Our Blog</h2>
+        <div class="bg-white p-8 rounded-xl shadow-xs border border-gray-100 text-left">
+            <p class="text-gray-600 leading-relaxed mb-4">
+                Selamat datang di platform Blog kami! Web ini dirancang khusus untuk membagikan artikel-artikel informatif seputar dunia web development, khususnya ekosistem <strong>React JS</strong>.
+            </p>
+            <p class="text-gray-600 leading-relaxed">
+                Tujuan kami adalah mengedukasi mahasiswa dan calon developer agar dapat memahami konsep frontend dengan metode yang lebih visual, rapi, dan mudah dicerna.
+            </p>
+        </div>
+    </div>
+
+    <div id="tab-content-contact" class="tab-content hidden max-w-xl mx-auto px-6 py-16">
+        <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-4">Contact Us</h2>
+        <div class="bg-white p-8 rounded-xl shadow-xs border border-gray-100">
+            <form onsubmit="event.preventDefault(); alert('Pesan Anda berhasil dikirim!');" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+                    <input type="email" placeholder="nama@email.com" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Pesan</label>
+                    <textarea rows="4" placeholder="Tulis masukan atau pertanyaan..." class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500" required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition active:scale-[0.99]">
+                    Kirim Pesan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="articleModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 hidden">
+        <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl relative animate-fade-in">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="modalTitle" class="text-2xl font-bold text-gray-900 mb-4">Judul Artikel</h3>
+            <p id="modalContent" class="text-gray-600 leading-relaxed mb-6">Isi artikel...</p>
+            <div class="flex justify-end">
+                <button onclick="closeModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi Navigasi Tab (Home, About, Contact)
+        function switchTab(tabName) {
+            // Sembunyikan semua konten tab terlebih dahulu
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+
+            // Reset semua warna text menu di navbar jadi abu-abu
+            const tabs = ['home', 'about', 'contact'];
+            tabs.forEach(tab => {
+                const navBtn = document.getElementById(`nav-${tab}`);
+                navBtn.classList.remove('text-blue-600', 'font-semibold');
+                navBtn.classList.add('text-gray-500');
+            });
+
+            // Tampilkan tab yang dipilih & beri warna biru aktif di menu navbar
+            document.getElementById(`tab-content-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-content-${tabName}`).classList.add('block');
+            
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            activeNav.classList.remove('text-gray-500');
+            activeNav.classList.add('text-blue-600', 'font-semibold');
+        }
+
+        // Fungsi Tombol Logout
+        function handleLogout() {
+            const yakin = confirm("Apakah Anda yakin ingin keluar dari akun Admin?");
+            if (yakin) {
+                alert("Anda berhasil logout! Halaman akan dimuat ulang.");
+                switchTab('home'); // Kembalikan ke home jika user batal reload
+                location.reload(); 
+            }
+        }
+
+        // Fungsi Modal Detail Artikel
+        function openModal(title, content) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalContent').innerText = content;
+            document.getElementById('articleModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('articleModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('articleModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
